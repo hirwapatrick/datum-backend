@@ -3,7 +3,12 @@ import mongoose from "mongoose";
 
 dotenv.config();
 
-const MONGO_URI = process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/datum_cms";
+const MONGO_URI =
+  process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/datum_cms";
+
+if (!process.env.MONGODB_URI && process.env.NODE_ENV === "production") {
+  throw new Error("MONGODB_URI must be set in production");
+}
 
 let connected = false;
 
